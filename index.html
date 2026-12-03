@@ -911,5 +911,89 @@
 
       renderCart();
     </script>
+  
+    <script src="supabase-config.js"></script>
+    <script>
+      /* ===== Lapisan data Supabase (Tahap 2) =====
+         Katalog & pengaturan toko diambil dari database online.
+         Jika database tidak terjangkau / kunci belum diisi,
+         katalog bawaan di atas tetap dipakai (fallback). */
+      (function () {
+        if (typeof SUPABASE_URL === "undefined" || typeof SUPABASE_ANON_KEY === "undefined") return;
+        if (!SUPABASE_ANON_KEY || SUPABASE_ANON_KEY.indexOf("GANTI_DENGAN") === 0) return;
+        var headers = { apikey: SUPABASE_ANON_KEY, Authorization: "Bearer " + SUPABASE_ANON_KEY };
+        function get(path) {
+          return fetch(SUPABASE_URL + "/rest/v1/" + path, { headers: headers }).then(function (r) {
+            if (!r.ok) throw new Error("HTTP " + r.status);
+            return r.json();
+          });
+        }
+        function mapProduct(r) {
+          var vars = [];
+          if (Array.isArray(r.variants)) {
+            vars = r.variants.map(function (v) {
+              var o = { label: String(v.label || "Standar"), price: parseInt(v.price, 10) || 0 };
+              if (v.old) o.old = parseInt(v.old, 10);
+              return o;
+            });
+          }
+          if (!vars.length) vars = [{ label: "Standar", price: parseInt(r.price, 10) || 0 }];
+          var base = parseInt(r.price, 10) || 0, def = 0, i;
+          if (r.promo_price) {
+            var promoPrice = parseInt(r.promo_price, 10);
+            for (i = 0; i < vars.length; i++) { if (vars[i].old && vars[i].old === base) { def = i; break; } }
+            if (vars[def].price !== promoPrice) {
+              if (!vars[def].old) vars[def].old = vars[def].price;
+              vars[def].price = promoPrice;
+            }
+          } else {
+            for (i = 0; i < vars.length; i++) { if (vars[i].price === base) { def = i; break; } }
+          }
+          var promo = !!r.promo_price || vars.some(function (v) { return !!v.old; });
+          return {
+            id: String(r.id), name: r.name || "", cat: r.category || "Lainnya",
+            img: r.image || "", alt: r.name || "", desc: r.description || "",
+            promo: promo, stock: r.in_stock !== false, variants: vars, def: def
+          };
+        }
+        Promise.all([
+          get("products?select=*&order=sort_order.asc,created_at.asc"),
+          get("settings?select=data&id=eq.1")
+        ]).then(function (res) {
+          var rows = res[0], srows = res[1];
+          if (srows && srows.length && srows[0].data) {
+            var d = srows[0].data;
+            if (d.name) STORE.name = String(d.name);
+            if (d.waNumber) STORE.waNumber = String(d.waNumber).replace(/[^0-9]/g, "");
+            if (d.openHour !== undefined && d.openHour !== null && d.openHour !== "") STORE.openHour = parseInt(d.openHour, 10);
+            if (d.closeHour !== undefined && d.closeHour !== null && d.closeHour !== "") STORE.closeHour = parseInt(d.closeHour, 10);
+            if (typeof refreshStatus === "function") refreshStatus();
+          }
+          if (!rows || !rows.length) return;
+          PRODUCTS = rows.map(mapProduct);
+          var cats = ["Semua"];
+          PRODUCTS.forEach(function (p) { if (cats.indexOf(p.cat) === -1) cats.push(p.cat); });
+          CATEGORIES = cats;
+          PRODUCTS.forEach(function (p) { selectedVariant[p.id] = p.def; });
+          cart = {};
+          if (typeof renderCart === "function") renderCart();
+          activeCat = "Semua";
+          chipsBox.innerHTML = "";
+          CATEGORIES.forEach(function (c) {
+            var b = document.createElement("button");
+            b.type = "button";
+            b.className = "chip" + (c === "Semua" ? " active" : "");
+            b.textContent = c;
+            b.addEventListener("click", function () {
+              activeCat = c;
+              Array.prototype.forEach.call(chipsBox.children, function (x) { x.classList.toggle("active", x.textContent === c); });
+              renderGrid();
+            });
+            chipsBox.appendChild(b);
+          });
+          renderGrid();
+        }).catch(function () { /* diam saja: fallback katalog bawaan tetap tampil */ });
+      })();
+    </script>
   </body>
 </html>
