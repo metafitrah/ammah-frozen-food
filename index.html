@@ -13,23 +13,23 @@
     <style>
       :root{
         --bg:#ffffff;
-        --bg-soft:#f2f8fc;
-        --ice:#e3f1f9;
-        --ice-deep:#cfe8f5;
+        --bg-soft:#f6fbfe;
+        --ice:#dff2fd;
+        --ice-deep:#aedcf7;
         --ink:#12303f;
-        --ink-soft:#4c6675;
-        --line:#dcebf3;
-        --brand:#0b76b7;
-        --brand-dark:#085a8c;
-        --brand-soft:#e8f4fb;
-        --green:#1d9e62;
-        --green-soft:#e5f6ec;
-        --amber:#e07b12;
-        --amber-soft:#fdf0dd;
+        --ink-soft:#2c5a74;
+        --line:#dcebf5;
+        --brand:#2b7fb8;
+        --brand-dark:#22648f;
+        --brand-soft:#eaf5fc;
+        --green:#2fbf8f;
+        --green-soft:#e2f7ee;
+        --amber:#ff7a1a;
+        --amber-soft:#fff1e2;
         --red:#d64545;
         --red-soft:#fdecec;
-        --shadow:0 10px 30px rgba(11,90,140,.10);
-        --shadow-sm:0 4px 14px rgba(11,90,140,.08);
+        --shadow:0 10px 30px rgba(34,100,143,.10);
+        --shadow-sm:0 4px 14px rgba(34,100,143,.08);
       }
       *{box-sizing:border-box}
       html{scroll-behavior:smooth}
@@ -42,7 +42,7 @@
       img{display:block;max-width:100%}
       button{font-family:inherit;cursor:pointer}
       button,[role="button"],select,input,textarea{min-height:2.25rem}
-      :focus-visible{outline:3px solid rgba(11,118,183,.45);outline-offset:2px;border-radius:6px}
+      :focus-visible{outline:3px solid rgba(43,127,184,.45);outline-offset:2px;border-radius:6px}
       .wrap{max-width:1120px;margin:0 auto;padding:0 16px}
 
       /* ---------- Header ---------- */
@@ -68,8 +68,8 @@
         font-size:.8rem;font-weight:700;line-height:1.2;white-space:nowrap;
       }
       .status-pill .dot{width:9px;height:9px;border-radius:50%;flex:0 0 9px}
-      .status-pill.open{background:var(--green-soft);color:#0d6e3f}
-      .status-pill.open .dot{background:var(--green);box-shadow:0 0 0 4px rgba(29,158,98,.18)}
+      .status-pill.open{background:var(--green-soft);color:#0e7a55}
+      .status-pill.open .dot{background:var(--green);box-shadow:0 0 0 4px rgba(47,191,143,.20)}
       .status-pill.closed{background:var(--red-soft);color:#9c2b2b}
       .status-pill.closed .dot{background:var(--red);box-shadow:0 0 0 4px rgba(214,69,69,.15)}
       .status-pill small{display:block;font-weight:600;opacity:.85;font-size:.7rem}
@@ -89,7 +89,7 @@
 
       /* ---------- Carousel ---------- */
       .carousel{
-        position:relative;margin:18px 0 6px;border-radius:20px;overflow:hidden;background:var(--ice);
+        position:relative;margin:18px 0 6px;border-radius:20px;overflow:hidden;background:linear-gradient(135deg,#dff2fd 0%,#aedcf7 55%,#7fc4ee 100%);
         box-shadow:var(--shadow);aspect-ratio:21/9;min-height:210px;
       }
       .carousel-track{display:flex;height:100%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch}
@@ -110,12 +110,12 @@
         line-height:1.12;font-weight:800;color:var(--ink);
         text-shadow:0 1px 0 rgba(255,255,255,.65);
       }
-      .slide-cap p{margin:0 0 14px;color:#274b5e;font-size:clamp(.86rem,1.6vw,1rem);font-weight:600;max-width:420px}
+      .slide-cap p{margin:0 0 14px;color:#2c5a74;font-size:clamp(.86rem,1.6vw,1rem);font-weight:600;max-width:420px}
       .slide-cap .cta{
-        align-self:flex-start;background:var(--brand);color:#fff;border:0;border-radius:11px;
+        align-self:flex-start;background:#ff7a1a;color:#fff;border:0;border-radius:11px;
         padding:10px 18px;font-weight:700;font-size:.9rem;min-height:42px;box-shadow:var(--shadow-sm);
       }
-      .slide-cap .cta:hover{background:var(--brand-dark)}
+      .slide-cap .cta:hover{background:#e56a0e}
       .car-nav{
         position:absolute;top:50%;transform:translateY(-50%);width:40px;height:40px;border-radius:50%;
         border:1px solid var(--line);background:rgba(255,255,255,.92);color:var(--brand-dark);
@@ -194,14 +194,14 @@
       }
       .variant.active{border-color:var(--brand);background:var(--brand-soft);color:var(--brand-dark)}
       .price-row{display:flex;align-items:baseline;gap:8px;margin-top:auto;padding-top:4px}
-      .price{font-size:1.13rem;font-weight:800;color:var(--ink)}
+      .price{font-size:1.13rem;font-weight:800;color:#ff7a1a}
       .price-old{font-size:.85rem;color:#93a9b6;text-decoration:line-through;font-weight:600}
       .add-btn{
-        margin-top:8px;border:0;border-radius:11px;background:var(--brand);color:#fff;
+        margin-top:8px;border:0;border-radius:11px;background:#ff7a1a;color:#fff;
         font-weight:700;font-size:.92rem;padding:11px 14px;min-height:44px;
         display:flex;align-items:center;justify-content:center;gap:8px;
       }
-      .add-btn:hover{background:var(--brand-dark)}
+      .add-btn:hover{background:#e56a0e}
       .add-btn svg{width:18px;height:18px}
       .add-btn:disabled{background:#c3d5df;cursor:not-allowed}
       .empty{
@@ -312,7 +312,7 @@
       .radio-card .rc b{display:block;font-size:.88rem}
       .radio-card .rc span{font-size:.76rem;color:var(--ink-soft)}
       .radio-card input:checked + .rc{border-color:var(--brand);background:var(--brand-soft)}
-      .radio-card input:focus-visible + .rc{outline:3px solid rgba(11,118,183,.45);outline-offset:2px}
+      .radio-card input:focus-visible + .rc{outline:3px solid rgba(43,127,184,.45);outline-offset:2px}
       .pay-info{
         background:var(--amber-soft);border:1px solid #f3ddba;border-radius:11px;padding:11px 13px;
         font-size:.83rem;color:#6d4a16;margin:4px 0 14px;
@@ -324,10 +324,10 @@
       }
       .closed-note.show{display:block}
       .wa-btn{
-        width:100%;border:0;border-radius:12px;background:#1faa55;color:#fff;font-weight:800;
+        width:100%;border:0;border-radius:12px;background:#ff7a1a;color:#fff;font-weight:800;
         font-size:1rem;padding:14px;min-height:52px;display:flex;align-items:center;justify-content:center;gap:9px;
       }
-      .wa-btn:hover{background:#178f46}
+      .wa-btn:hover{background:#e56a0e}
       .wa-btn svg{width:22px;height:22px}
       .wa-btn:disabled{background:#b9cdc4;cursor:not-allowed}
       .form-err{display:none;color:var(--red);font-size:.83rem;font-weight:700;margin:0 0 10px}
