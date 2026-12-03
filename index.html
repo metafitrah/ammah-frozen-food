@@ -354,14 +354,27 @@
         .cart-btn .cart-label{display:none}
         .cart-btn{padding:10px 12px}
         .carousel{aspect-ratio:4/3.4;min-height:300px}
-        .slide-cap{padding:18px 48px 34px 54px}
-        .slide-cap p{max-width:300px}
+        .slide-cap{
+          padding:16px 44px 32px 46px;max-width:none;justify-content:center;
+          background:linear-gradient(90deg,rgba(231,246,255,.97) 0%,rgba(231,246,255,.90) 52%,rgba(231,246,255,0) 86%);
+        }
+        .slide-cap h2{font-size:1.26rem;line-height:1.15;max-width:250px}
+        .slide-cap p{
+          max-width:225px;font-size:.82rem;line-height:1.4;margin-bottom:12px;
+          display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;
+        }
+        .slide-cap .tag{font-size:.66rem;padding:4px 9px;margin-bottom:8px}
+        .slide-cap .cta{padding:9px 15px;font-size:.85rem;min-height:40px}
         .car-nav{width:36px;height:36px}
         .car-nav.prev{left:8px}.car-nav.next{right:8px}
         .catalog-head h2{font-size:1.4rem}
         .card .body{padding:11px 11px 13px}
         .card h3{font-size:.92rem}
+        .card .desc{display:none}
         .price{font-size:1.02rem}
+        .trust .t{padding:10px 11px}
+        .trust b{font-size:.82rem}
+        .trust span{font-size:.73rem}
       }
       @media (prefers-reduced-motion:reduce){
         .carousel-track{transition:none}
