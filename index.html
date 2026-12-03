@@ -353,10 +353,11 @@
         .status-pill small{display:none}
         .cart-btn .cart-label{display:none}
         .cart-btn{padding:10px 12px}
-        .carousel{aspect-ratio:4/3.4;min-height:300px}
+        .carousel{aspect-ratio:16/10;min-height:0}
+        .slide img{object-position:82% 50%}
         .slide-cap{
           padding:16px 44px 32px 46px;max-width:none;justify-content:center;
-          background:linear-gradient(90deg,rgba(231,246,255,.97) 0%,rgba(231,246,255,.90) 52%,rgba(231,246,255,0) 86%);
+          background:linear-gradient(90deg,rgba(231,246,255,.98) 0%,rgba(231,246,255,.95) 58%,rgba(231,246,255,.6) 84%,rgba(231,246,255,0) 100%);
         }
         .slide-cap h2{font-size:1.26rem;line-height:1.15;max-width:250px}
         .slide-cap p{
@@ -484,8 +485,7 @@
       <div class="wrap footer-in">
         <div class="fname">Ammah Frozen Food</div>
         <p class="hours">Buka setiap hari · 08.00–21.00 WIB</p>
-        <p>Stok freezer keluarga: nugget, bakso, sosis, seafood, dan camilan beku pilihan. Pesan lewat katalog ini, bayar setelah konfirmasi admin di WhatsApp.</p>
-        <p>Semua produk di halaman ini adalah contoh tester — contoh tampilan katalog dengan harga contoh.</p>
+        <p>Stok freezer keluarga: dimsum, gyoza, kebab, pempek, dan camilan beku pilihan. Pesan lewat katalog ini, bayar setelah konfirmasi admin di WhatsApp.</p>
       </div>
     </footer>
 
@@ -725,7 +725,7 @@
           card.className = "card";
           var vi = selectedVariant[p.id];
           var v = p.variants[vi];
-          var badge = '<span class="badge tester">Contoh Tester</span>';
+          var badge = '';
           if (p.promo) badge += '<span class="badge promo">Promo</span>';
           if (!p.stock) badge += '<span class="badge out">Stok Habis</span>';
           badge = '<div class="badges">' + badge + "</div>";
@@ -737,7 +737,6 @@
             '<div class="body">' +
               '<span class="cat">' + p.cat + "</span>" +
               "<h3>" + p.name + "</h3>" +
-              '<p class="desc">' + p.desc + "</p>" +
               '<div class="variants" role="group" aria-label="Pilihan berat ' + p.name + '">' + varBtns + "</div>" +
               '<div class="price-row"><span class="price">' + rupiah(v.price) + "</span>" +
               (v.old ? '<span class="price-old">' + rupiah(v.old) + "</span>" : "") + "</div>" +
