@@ -253,6 +253,26 @@
         position:fixed;inset:0;background:rgba(10,35,50,.5);z-index:60;opacity:0;pointer-events:none;transition:opacity .25s;
       }
       .overlay.show{opacity:1;pointer-events:auto}
+      .p-overlay{position:fixed;inset:0;background:rgba(10,35,50,.55);z-index:70;opacity:0;pointer-events:none;transition:opacity .25s}
+      .p-overlay.show{opacity:1;pointer-events:auto}
+      .p-modal{position:fixed;z-index:71;background:#fff;left:0;right:0;bottom:0;border-radius:20px 20px 0 0;max-height:92vh;overflow-y:auto;transform:translateY(105%);transition:transform .3s cubic-bezier(.4,0,.2,1)}
+      .p-modal.show{transform:translateY(0)}
+      @media (min-width:641px){
+        .p-modal{left:50%;right:auto;bottom:auto;top:50%;width:430px;border-radius:20px;transform:translate(-50%,-46%);opacity:0;pointer-events:none;transition:opacity .25s,transform .25s}
+        .p-modal.show{transform:translate(-50%,-50%);opacity:1;pointer-events:auto}
+      }
+      .p-img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;background:var(--bg-soft)}
+      .p-close{position:absolute;top:10px;right:10px;width:36px;height:36px;border-radius:50%;border:0;background:rgba(255,255,255,.95);font-size:1.25rem;line-height:1;cursor:pointer;box-shadow:0 2px 8px rgba(10,35,50,.25);z-index:2}
+      .p-body{padding:16px 18px 20px;display:grid;gap:8px}
+      .p-name{font-family:"Baloo 2",cursive;font-size:1.35rem;margin:0;line-height:1.15}
+      .p-desc{margin:0;color:var(--ink-soft);font-size:.9rem;line-height:1.5}
+      .p-row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:4px}
+      .p-qty{display:inline-flex;align-items:center;gap:12px}
+      .p-qbtn{width:34px;height:34px;border-radius:9px;border:1.5px solid var(--line);background:#fff;font-size:1.05rem;font-weight:800;cursor:pointer}
+      .p-qty span{font-weight:800;min-width:20px;text-align:center}
+      .p-add{margin-top:8px;width:100%;border:0;border-radius:12px;background:#c0392b;color:#fff;font-weight:800;font-size:1rem;padding:13px 16px;cursor:pointer}
+      .p-add:hover{background:#a93226}
+
       .drawer{
         position:fixed;top:0;right:0;bottom:0;width:min(430px,100vw);background:#fff;z-index:61;
         transform:translateX(105%);transition:transform .3s cubic-bezier(.4,0,.2,1);
@@ -481,7 +501,7 @@
           <h2>Pengiriman &amp; Pembayaran</h2>
           <ul class="info-list">
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg><span><b>Jam buka:</b> setiap hari 08.00–21.00 WIB. Di luar jam itu pesanan tetap bisa dibuat dan diproses saat toko buka.</span></li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 7.5h11v9h-11zM14.5 10h3.4l2.6 3.2v3.3h-6"/><circle cx="7" cy="18.6" r="1.7"/><circle cx="17.2" cy="18.6" r="1.7"/></svg><span><b>Pengiriman:</b> diantar dengan ice gel agar tetap beku, atau ambil sendiri di toko. Ongkir diinfokan admin via WhatsApp.</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 7.5h11v9h-11zM14.5 10h3.4l2.6 3.2v3.3h-6"/><circle cx="7" cy="18.6" r="1.7"/><circle cx="17.2" cy="18.6" r="1.7"/></svg><span><b>Pengiriman:</b> diantar dalam kemasan beku agar tetap dingin, atau ambil sendiri di toko. Ongkir diinfokan admin via WhatsApp.</span></li>
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h4"/></svg><span><b>Pembayaran:</b> transfer, QRIS, atau tunai saat ambil sendiri — diatur lewat chat WhatsApp setelah checkout.</span></li>
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M5 6.5 19 17.5M19 6.5 5 17.5"/></svg><span><b>Penyimpanan:</b> simpan produk di freezer −18°C dan masak dalam keadaan beku untuk hasil terbaik.</span></li>
           </ul>
@@ -502,6 +522,32 @@
       <span class="fl"><b id="floatTotal">Rp0</b><span id="floatCount">0 item di keranjang</span></span>
       <span class="go">Lihat Keranjang →</span>
     </button>
+
+    
+    <!-- Popup produk -->
+    <div class="p-overlay" id="pOverlay"></div>
+    <div class="p-modal" id="pModal" role="dialog" aria-modal="true" aria-hidden="true">
+      <button class="p-close" id="pClose" type="button" aria-label="Tutup">&times;</button>
+      <img class="p-img" id="pImg" alt="">
+      <div class="p-body">
+        <span class="cat" id="pCat"></span>
+        <h3 class="p-name" id="pName"></h3>
+        <p class="p-desc" id="pDesc"></p>
+        <div class="variants" id="pVars"></div>
+        <div class="p-row">
+          <div class="price-row" style="margin:0;padding:0">
+            <span class="price" id="pPrice"></span>
+            <span class="price-old" id="pOld"></span>
+          </div>
+          <div class="p-qty">
+            <button type="button" class="p-qbtn" id="pMinus" aria-label="Kurangi">&minus;</button>
+            <span id="pQty">1</span>
+            <button type="button" class="p-qbtn" id="pPlus" aria-label="Tambah">+</button>
+          </div>
+        </div>
+        <button type="button" class="p-add" id="pAdd">Tambah ke Keranjang</button>
+      </div>
+    </div>
 
     <!-- Cart drawer -->
     <div class="overlay" id="overlay"></div>
@@ -536,7 +582,7 @@
             <div class="radio-row">
               <label class="radio-card">
                 <input type="radio" name="ship" value="Diantar" checked />
-                <span class="rc"><b>Diantar</b><span>Dikirim dengan ice gel</span></span>
+                <span class="rc"><b>Diantar</b><span>Dikirim dalam kemasan beku</span></span>
               </label>
               <label class="radio-card">
                 <input type="radio" name="ship" value="Ambil sendiri" />
@@ -765,7 +811,7 @@
         }
         var ab = e.target.closest("[data-add]");
         if (ab && !ab.disabled) {
-          addToCart(ab.getAttribute("data-add"));
+          openProduct(ab.getAttribute("data-add"));
         }
       });
       renderGrid();
@@ -793,6 +839,68 @@
         showToast(p.name + " (" + p.variants[selectedVariant[pid]].label + ") masuk keranjang");
         renderCart();
       }
+      
+      /* ===== Popup produk ===== */
+      var pPid = null, pVi = 0, pQty = 1;
+      var pModal = document.getElementById("pModal");
+      var pOverlay = document.getElementById("pOverlay");
+      function pRender() {
+        var p = PRODUCTS.filter(function (x) { return x.id === pPid; })[0];
+        if (!p) return;
+        var v = p.variants[pVi];
+        document.getElementById("pPrice").textContent = rupiah(v.price);
+        var oldEl = document.getElementById("pOld");
+        oldEl.textContent = v.old ? rupiah(v.old) : "";
+        oldEl.style.display = v.old ? "" : "none";
+        document.getElementById("pQty").textContent = pQty;
+        document.getElementById("pAdd").textContent = "Tambah ke Keranjang \u2014 " + rupiah(v.price * pQty);
+        var box = document.getElementById("pVars");
+        box.innerHTML = "";
+        p.variants.forEach(function (vv, i) {
+          var b = document.createElement("button");
+          b.type = "button";
+          b.className = "variant" + (i === pVi ? " active" : "");
+          b.textContent = vv.label;
+          b.addEventListener("click", function () { pVi = i; pRender(); });
+          box.appendChild(b);
+        });
+      }
+      function openProduct(pid) {
+        var p = PRODUCTS.filter(function (x) { return x.id === pid; })[0];
+        if (!p) return;
+        pPid = pid; pVi = selectedVariant[pid] || 0; pQty = 1;
+        var img = document.getElementById("pImg");
+        img.src = p.img; img.alt = p.alt || p.name;
+        document.getElementById("pCat").textContent = p.cat;
+        document.getElementById("pName").textContent = p.name;
+        document.getElementById("pDesc").textContent = p.desc || "";
+        pRender();
+        pOverlay.classList.add("show");
+        pModal.classList.add("show");
+        pModal.setAttribute("aria-hidden", "false");
+      }
+      function closeProduct() {
+        pOverlay.classList.remove("show");
+        pModal.classList.remove("show");
+        pModal.setAttribute("aria-hidden", "true");
+      }
+      document.getElementById("pClose").addEventListener("click", closeProduct);
+      pOverlay.addEventListener("click", closeProduct);
+      document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeProduct(); });
+      document.getElementById("pMinus").addEventListener("click", function () { if (pQty > 1) { pQty--; pRender(); } });
+      document.getElementById("pPlus").addEventListener("click", function () { if (pQty < 99) { pQty++; pRender(); } });
+      document.getElementById("pAdd").addEventListener("click", function () {
+        if (!pPid) return;
+        var p = PRODUCTS.filter(function (x) { return x.id === pPid; })[0];
+        selectedVariant[pPid] = pVi;
+        var key = pPid + "|" + pVi;
+        cart[key] = (cart[key] || 0) + pQty;
+        showToast(p.name + " (" + p.variants[pVi].label + ") \u00d7" + pQty + " masuk keranjang");
+        renderCart();
+        closeProduct();
+        renderGrid();
+      });
+
       function renderCart() {
         var t = cartTotals();
         var cc = document.getElementById("cartCount");
